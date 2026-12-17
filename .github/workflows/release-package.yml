@@ -1,0 +1,17 @@
+name: Build and publish a VPM package
+
+on:
+    workflow_dispatch:
+    push:
+        tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+jobs:
+    package:
+        permissions:
+            contents: write
+            actions: write
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@6c7155fa9bc9697dfc851e631ef48a72c572a832
+        with:
+            refresh-listing: true
