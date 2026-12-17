@@ -1,0 +1,42 @@
+{
+    "name": "VRCLearn Package Example",
+    "id": "com.vrclearn.example.listing",
+    "url": "https://vrclearn.github.io/Template-VPM-Package/index.json",
+    "author": {
+        "name": "VRCLearn",
+        "url": "https://github.com/VRCLearn"
+    },
+    "description": "Download the example Unity editor tool for checking your Unity version.",
+    "localizations": {
+        "zh-CN": {
+            "name": "VRCLearn 示例软件包",
+            "description": "下载可查看 Unity 版本的编辑器工具示例。"
+        },
+        "ja-JP": {
+            "name": "VRCLearn サンプルパッケージ",
+            "description": "Unity のバージョンを確認できるエディターツールのサンプルをダウンロードできます。"
+        },
+        "zh-TW": {
+            "name": "VRCLearn 範例套件",
+            "description": "下載可查看 Unity 版本的編輯器工具範例。"
+        },
+        "ko-KR": {
+            "name": "VRCLearn 예제 패키지",
+            "description": "Unity 버전을 확인할 수 있는 에디터 도구 예제를 다운로드하세요."
+        }
+    },
+    "bannerUrl": "website/banner.png",
+    "bannerDarkUrl": "website/banner-dark.png",
+    "faviconUrl": "website/favicon.png",
+    "theme": {
+        "color": "#6CB6FF",
+        "variant": "vibrant"
+    },
+    "githubRepos": [
+        "VRCLearn/Template-VPM-Package"
+    ],
+    "infoLink": {
+        "url": "https://github.com/VRCLearn/Template-VPM-Package",
+        "text": "Source and documentation"
+    }
+}
