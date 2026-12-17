@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "com.vrclearn.example": {
+      "version": "file:com.vrclearn.example",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "name": "com.vrclearn.example",
+    "displayName": "VRCLearn Package Example",
+    "version": "1.0.0",
+    "unity": "2022.3",
+    "description": "An editor menu command that confirms the package is installed and shows the Unity version.",
+    "author": {
+        "name": "VRCLearn",
+        "email": "vpm@vrclearn.com",
+        "url": "https://github.com/VRCLearn"
+    },
+    "license": "MIT OR Apache-2.0",
+    "keywords": ["unity", "vpm", "example"],
+    "vpmDependencies": {}
+}
