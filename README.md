@@ -6,7 +6,7 @@ A small editor tool for Unity 2022.3 or later. **Tools → VRCLearn → Package 
 
 ## Development
 
-The [embedded package](Packages/com.vrclearn.example/) contains the editor assembly and its manifest. The [package guide](https://github.com/VRCLearn/VPM-Builder-Action/blob/main/docs/package.md) covers creating your own package and publishing a release.
+The [embedded package](Packages/com.vrclearn.example/) contains the editor assembly and its manifest. The [package guide](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/en-US/package.md) covers creating your own package and publishing a release. [Other languages](https://github.com/VRCLearn/VPM-Template-Docs)
 
 ## License
 
