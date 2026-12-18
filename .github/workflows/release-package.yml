@@ -12,6 +12,6 @@ jobs:
         permissions:
             contents: write
             actions: write
-        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@cc0d274b9d8b60aea67b8bad1655bd74ab2811bf
+        uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@5eb016f6245f5035c5d6ebeb4afd27a492a35705
         with:
             refresh-listing: true
