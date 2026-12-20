@@ -11,3 +11,12 @@
 - Generate localized README files with a version badge, VPM and UnityPackage buttons, and Git installation instructions.
 - Choose any of the nine VPM color schemes for the website and matching light and dark README buttons. Button assets remain in the project after setup.
 - Optionally remove the embedded tool after the new package compiles.
+
+### Changed
+
+- Preview and update default Unity project names and Windows package details during repository initialization. Preserve custom values.
+
+### Fixed
+
+- Register the destination package before moving C# scripts so Unity recompiles them at their new paths.
+- Keep Package Maker sources available until Unity finishes recompiling after package removal.
