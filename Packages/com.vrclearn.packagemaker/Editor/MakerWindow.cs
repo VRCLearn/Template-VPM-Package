@@ -77,6 +77,8 @@ namespace VRCLearn.PackageMaker
             else if (preview == null) Form();
             else Review();
             EditorGUILayout.EndScrollView();
+            if (preview != null && (convert || data.initialize))
+                EditorGUILayout.HelpBox(MakerText.Irreversible, MessageType.Warning);
             if (error != null) EditorGUILayout.HelpBox(error, MessageType.Error);
             EditorGUILayout.Space(8);
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode ||
@@ -141,8 +143,6 @@ namespace VRCLearn.PackageMaker
             GUILayout.Label(MakerText.Review, EditorStyles.boldLabel);
             foreach (string line in preview.Changes) GUILayout.Label(line, EditorStyles.wordWrappedLabel);
             foreach (string warning in preview.Warnings) EditorGUILayout.HelpBox(warning, MessageType.Warning);
-            if (convert || data.initialize)
-                EditorGUILayout.HelpBox(MakerText.Irreversible, MessageType.Warning);
         }
 
         private bool Ready()
