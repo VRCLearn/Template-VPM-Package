@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://vrclearn.github.io/Template-VPM-Package/"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/buttons/ja-JP/vpm.svg" alt="VPM でインストール"></a>
   <a href="https://github.com/VRCLearn/Template-VPM-Package/releases/latest"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/buttons/ja-JP/download.svg" alt=".unitypackage をダウンロード"></a>
+  <a href="#install-via-git"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/buttons/ja-JP/upm.svg" alt="Git でインストール"></a>
 </p>
 
 VPM パッケージの新規作成、既存の Unity アセットの変換、公開用リポジトリの初期設定ができます。
@@ -16,6 +17,16 @@ VPM パッケージの新規作成、既存の Unity アセットの変換、公
 **Unity 2022.3+** · Tools → VRCLearn → Package Maker
 
 [使い方](guide.ja-JP.md) · [VPM](https://vrclearn.github.io/Template-VPM-Package/index.json) · [リリース](https://github.com/VRCLearn/Template-VPM-Package/releases) · [変更履歴](../CHANGELOG.md)
+
+<a id="install-via-git"></a>
+
+## Git でインストール
+
+Unity の **Window → Package Manager** で **+ → Add package from git URL** を選び、次の URL を貼り付けて **Add** を押します。
+
+```text
+https://github.com/VRCLearn/Template-VPM-Package.git?path=/Packages/com.vrclearn.packagemaker
+```
 
 ## License
 
