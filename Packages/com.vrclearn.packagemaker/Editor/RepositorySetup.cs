@@ -44,7 +44,7 @@ namespace VRCLearn.PackageMaker
             var listing = new Listing {
                 name = o.title, id = o.id + ".listing", url = site + "index.json", description = o.description,
                 author = new Author { name = o.author, email = o.email }, githubRepos = new[] { o.repository },
-                theme = new Theme { color = o.color, variant = o.scheme == ButtonScheme.Vibrant ? "vibrant" : "tonal-spot" }
+                theme = new Theme { color = o.color, variant = ButtonPalette.Variant(o.scheme) }
             };
             plan.Write("source.json", JsonUtility.ToJson(listing, true) + "\n");
             plan.Write("CHANGELOG.md", "# Changelog\n\n## [" + o.version + "] - " +

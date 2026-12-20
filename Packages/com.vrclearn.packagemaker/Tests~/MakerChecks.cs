@@ -18,15 +18,39 @@ namespace VRCLearn.PackageMaker
                 File.Exists("Packages/" + Id + "/Runtime/Asset.txt"), "Expected disposable fixture.");
         }
 
+        private static void CheckColors(ButtonScheme scheme, string variant, bool dark, string expected)
+        {
+            Require(ButtonPalette.Variant(scheme) == variant, "Unexpected variant for " + scheme);
+            var p = new ButtonPalette("#6CB6FF", scheme, dark);
+            string actual = string.Join(" ", p.Primary, p.OnPrimary, p.Container, p.OnContainer, p.Outline);
+            Require(actual == expected, $"Unexpected colors for {variant}, dark={dark}: {actual}");
+        }
+
         public static void Create()
         {
-            // Reference values from VPM Builder's Material 2021 roles.
-            var tonal = new ButtonPalette("#6CB6FF", ButtonScheme.TonalSpot, false);
-            var vibrant = new ButtonPalette("#6CB6FF", ButtonScheme.Vibrant, true);
-            Require(tonal.Primary == "#33618d" && tonal.Container == "#d6e4f7" && tonal.Outline == "#73777f",
-                "Unexpected tonal spot palette.");
-            Require(vibrant.Primary == "#9bcaff" && vibrant.OnPrimary == "#003256" && vibrant.Container == "#394664",
-                "Unexpected vibrant palette.");
+            // Reference roles from VPM Builder (Material Color Utilities 0.4.0).
+            Require(Enum.GetValues(typeof(ButtonScheme)).Length == 9, "Expected nine schemes.");
+            Require(new Options().scheme == ButtonScheme.TonalSpot, "Unexpected default scheme.");
+            CheckColors(ButtonScheme.TonalSpot, "tonal-spot", false, "#33618d #ffffff #d6e4f7 #3b4857 #73777f");
+            CheckColors(ButtonScheme.TonalSpot, "tonal-spot", true, "#9ecafc #003256 #3b4857 #d6e4f7 #8c9199");
+            CheckColors(ButtonScheme.Vibrant, "vibrant", false, "#0062a0 #ffffff #d8e2ff #394664 #6f7884");
+            CheckColors(ButtonScheme.Vibrant, "vibrant", true, "#9bcaff #003256 #394664 #d8e2ff #89919e");
+            CheckColors(ButtonScheme.Fidelity, "fidelity", false, "#0062a0 #ffffff #c2dcfd #48617d #717882");
+            CheckColors(ButtonScheme.Fidelity, "fidelity", true, "#a7d0ff #003256 #324b66 #a1bbda #8a919c");
+            CheckColors(ButtonScheme.Content, "content", false, "#0062a0 #ffffff #c2dcfd #48617d #717882");
+            CheckColors(ButtonScheme.Content, "content", true, "#a7d0ff #003256 #324b66 #a1bbda #8a919c");
+            CheckColors(ButtonScheme.Neutral, "neutral", false, "#565f6b #ffffff #dfe3eb #42474e #777778");
+            CheckColors(ButtonScheme.Neutral, "neutral", true, "#bec7d5 #28313c #42474e #dfe3eb #919091");
+            CheckColors(ButtonScheme.Monochrome, "monochrome", false, "#000000 #e2e2e2 #d4d4d4 #1b1b1b #777777");
+            CheckColors(ButtonScheme.Monochrome, "monochrome", true, "#ffffff #1b1b1b #474747 #e2e2e2 #919191");
+            CheckColors(ButtonScheme.Rainbow, "rainbow", false, "#0062a0 #ffffff #d6e4f7 #3b4857 #777777");
+            CheckColors(ButtonScheme.Rainbow, "rainbow", true, "#9bcaff #003256 #3b4857 #d6e4f7 #919191");
+            CheckColors(ButtonScheme.FruitSalad, "fruit-salad", false, "#00696e #ffffff #9cf0f5 #004f53 #6b7889");
+            CheckColors(ButtonScheme.FruitSalad, "fruit-salad", true, "#4cd9e1 #003739 #004f53 #9cf0f5 #8492a4");
+            CheckColors(ButtonScheme.Expressive, "expressive", false, "#496724 #ffffff #ffd7ee #5e3c53 #727785");
+            CheckColors(ButtonScheme.Expressive, "expressive", true, "#afd282 #1f3700 #5e3c53 #ffd7ee #8c909f");
+            Require(new ButtonPalette("#F3DEAD", ButtonScheme.Fidelity, true).Primary == "#fffbff",
+                "Near-white gamut boundary mismatch.");
             Require(Embedded(), "Expected embedded package.");
             var o = new Options { title = "Sample", author = "Maker", email = "maker@example.org",
                 id = "com.studio.empty", runtime = true };
@@ -39,7 +63,7 @@ namespace VRCLearn.PackageMaker
         public static void Convert()
         {
             var o = new Options { title = "Fixture", author = "Maker", email = "maker@example.org",
-                id = Id, repository = "Studio/Fixture", initialize = true, source = "Assets/Fixture" };
+                id = Id, repository = "Studio/Fixture", initialize = true, scheme = ButtonScheme.FruitSalad, source = "Assets/Fixture" };
             string guid = AssetDatabase.AssetPathToGUID("Assets/Fixture/Widget/Editor/Inspector.cs");
             Require(!string.IsNullOrEmpty(guid), "Missing asset GUID.");
             var plan = new PackagePlan(o);
@@ -50,6 +74,9 @@ namespace VRCLearn.PackageMaker
             Require(File.ReadAllText(".github/workflows/release-package.yml").Contains(o.Target), "Wrong workflow.");
             Require(File.ReadAllText("Packages/.gitignore").Contains("!/" + Id + "/"), "Wrong Git rule.");
             Require(File.ReadAllText("source.json").Contains("studio.github.io/Fixture/index.json"), "Wrong index.");
+            Require(File.ReadAllText("source.json").Contains("\"fruit-salad\""), "Wrong theme variant.");
+            Require(File.ReadAllText("docs/assets/buttons/en-US/vpm.svg").Contains("#00696e"),
+                "Button palette does not match the listing.");
             foreach (string locale in new[] { "en-US", "ja-JP", "ko-KR", "zh-CN", "zh-TW" })
             {
                 bool root = locale == "en-US";
