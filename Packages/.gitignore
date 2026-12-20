@@ -1,0 +1,3 @@
+# Keep the package under development and exclude locally installed packages.
+/*/
+!/com.vrclearn.example/
