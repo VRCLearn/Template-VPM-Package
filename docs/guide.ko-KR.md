@@ -2,7 +2,7 @@
 
 [English](guide.en-US.md) · [日本語](guide.ja-JP.md) · **한국어** · [简体中文](guide.zh-CN.md) · [繁體中文](guide.zh-TW.md)
 
-Unity 2022.3 이상에서 저장소 루트를 엽니다. 다른 프로젝트에서는 VPM으로 설치한 후 **Tools → VRCLearn → Package Maker** 를 엽니다.
+Unity 2022.3 이상에서 저장소 루트를 엽니다. 다른 프로젝트에서는 VPM으로 설치한 후 **Tools → VRCLearn → Package Maker** 를 엽니다. 기본 언어는 시스템 설정을 따릅니다. 창에서 다른 언어를 선택하면 선택이 저장됩니다.
 
 ## Create package
 

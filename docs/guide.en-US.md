@@ -2,7 +2,7 @@
 
 **English** · [日本語](guide.ja-JP.md) · [한국어](guide.ko-KR.md) · [简体中文](guide.zh-CN.md) · [繁體中文](guide.zh-TW.md)
 
-Open the repository root in Unity 2022.3 or later. For use in another project, install the package from the VPM index. Choose **Tools → VRCLearn → Package Maker**.
+Open the repository root in Unity 2022.3 or later. For use in another project, install the package from the VPM index. Choose **Tools → VRCLearn → Package Maker**. The window follows the system language. Use the language menu to save a different choice.
 
 ## Create package
 

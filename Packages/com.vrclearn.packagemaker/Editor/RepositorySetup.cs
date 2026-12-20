@@ -26,16 +26,16 @@ namespace VRCLearn.PackageMaker
         internal static void Configure(PackagePlan plan, Options o)
         {
             Require(Regex.IsMatch(o.repository, @"\A[a-zA-Z0-9_-]+/(?!\.{1,2}\z)[a-zA-Z0-9_.-]+\z"),
-                "Enter the GitHub repository as owner/repository.");
-            Require(Regex.IsMatch(o.color, @"\A#[0-9a-fA-F]{6}\z"), "Use a six-digit hex color.");
+                MakerText.RepoFormat);
+            Require(Regex.IsMatch(o.color, @"\A#[0-9a-fA-F]{6}\z"), MakerText.Hex);
             CheckPath(Workflow);
             CheckPath(Ignore);
-            Require(File.Exists(Workflow) && File.Exists(Ignore), "Open a copy of Template-VPM-Package to initialize a repository.");
+            Require(File.Exists(Workflow) && File.Exists(Ignore), MakerText.Template);
             string workflow = File.ReadAllText(Workflow);
             string ignore = File.ReadAllText(Ignore);
             Require(workflow.Contains("package: " + Tool + "\n") || workflow.Contains("package: " + Tool + "\r\n"),
-                "The release workflow must target " + Tool);
-            Require(ignore.Contains("!/" + Maker + "/"), "Missing template package rule in " + Ignore);
+                MakerText.Workflow + " " + Tool);
+            Require(ignore.Contains("!/" + Maker + "/"), MakerText.Ignore + " " + Ignore);
             plan.Write(Workflow, workflow.Replace("package: " + Tool, "package: " + o.Target));
             plan.Write(Ignore, ignore.Replace("!/" + Maker + "/", "!/" + o.id + "/"));
             var repo = o.repository.Split('/');

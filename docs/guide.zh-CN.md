@@ -2,7 +2,7 @@
 
 [English](guide.en-US.md) · [日本語](guide.ja-JP.md) · [한국어](guide.ko-KR.md) · **简体中文** · [繁體中文](guide.zh-TW.md)
 
-用 Unity 2022.3 或更高版本打开仓库根目录。在其他工程中可通过 VPM 安装。选择 **Tools → VRCLearn → Package Maker**。
+用 Unity 2022.3 或更高版本打开仓库根目录。在其他工程中可通过 VPM 安装。选择 **Tools → VRCLearn → Package Maker**。窗口默认跟随系统语言，也可以在右上角选择语言，工具会记住你的选择。
 
 ## Create package
 

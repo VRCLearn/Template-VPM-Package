@@ -2,7 +2,7 @@
 
 [English](guide.en-US.md) · [日本語](guide.ja-JP.md) · [한국어](guide.ko-KR.md) · [简体中文](guide.zh-CN.md) · **繁體中文**
 
-使用 Unity 2022.3 或更新版本開啟儲存庫根目錄。在其他專案中可透過 VPM 安裝。選擇 **Tools → VRCLearn → Package Maker**。
+使用 Unity 2022.3 或更新版本開啟儲存庫根目錄。在其他專案中可透過 VPM 安裝。選擇 **Tools → VRCLearn → Package Maker**。視窗預設跟隨系統語言，也可以在右上角選擇語言，工具會記住你的選擇。
 
 ## Create package
 

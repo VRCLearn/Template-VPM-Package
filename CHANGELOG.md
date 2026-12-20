@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Use Package Maker in English, Japanese, Korean, Simplified Chinese or Traditional Chinese. The editor remembers your language choice.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

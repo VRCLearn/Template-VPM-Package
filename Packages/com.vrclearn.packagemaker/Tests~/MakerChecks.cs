@@ -28,6 +28,21 @@ namespace VRCLearn.PackageMaker
 
         public static void Create()
         {
+            var labels = new System.Collections.Generic.HashSet<string>();
+            int saved = MakerText.Selected;
+            try
+            {
+                for (int i = 0; i < MakerText.Names.Length; i++)
+                {
+                    MakerText.Selected = i;
+                    string code = MakerText.Names[i];
+                    Require(labels.Add(MakerText.CreatePackage), "Missing language " + code);
+                    try { _ = new PackagePlan(new Options()); }
+                    catch (InvalidOperationException error) when (error.Message == MakerText.UniqueId) { continue; }
+                    throw new Exception("Missing localized validation for " + code);
+                }
+            }
+            finally { MakerText.Selected = saved; }
             // Reference roles from VPM Builder (Material Color Utilities 0.4.0).
             Require(Enum.GetValues(typeof(ButtonScheme)).Length == 9, "Expected nine schemes.");
             Require(new Options().scheme == ButtonScheme.TonalSpot, "Unexpected default scheme.");
@@ -67,7 +82,7 @@ namespace VRCLearn.PackageMaker
             string guid = AssetDatabase.AssetPathToGUID("Assets/Fixture/Widget/Editor/Inspector.cs");
             Require(!string.IsNullOrEmpty(guid), "Missing asset GUID.");
             var plan = new PackagePlan(o);
-            Require(plan.Warnings.Any(line => line.Contains("hardcoded")), "Missing warning.");
+            Require(plan.Warnings.Any(line => line.Contains(MakerText.Hardcoded)), "Missing warning.");
             plan.Apply();
             CheckFixture();
             Require(File.ReadAllText(o.Target + "/Editor/Widget/Editor/Inspector.cs.meta").Contains(guid), "GUID changed.");

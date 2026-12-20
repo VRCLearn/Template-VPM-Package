@@ -2,7 +2,7 @@
 
 [English](guide.en-US.md) · **日本語** · [한국어](guide.ko-KR.md) · [简体中文](guide.zh-CN.md) · [繁體中文](guide.zh-TW.md)
 
-Unity 2022.3 以降でリポジトリのルートを開きます。別のプロジェクトでは VPM からインストールし、**Tools → VRCLearn → Package Maker** を開きます。
+Unity 2022.3 以降でリポジトリのルートを開きます。別のプロジェクトでは VPM からインストールし、**Tools → VRCLearn → Package Maker** を開きます。初期表示はシステムの言語です。ウィンドウの言語メニューで選んだ言語は保存されます。
 
 ## Create package
 

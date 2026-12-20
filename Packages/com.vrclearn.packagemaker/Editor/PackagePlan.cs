@@ -53,11 +53,11 @@ namespace VRCLearn.PackageMaker
             foreach (string segment in path.Split('/'))
             {
                 Require(segment.Length > 0 && segment != "." && segment != ".." &&
-                    segment.IndexOfAny(Path.GetInvalidFileNameChars()) < 0, "Invalid path " + path);
+                    segment.IndexOfAny(Path.GetInvalidFileNameChars()) < 0, MakerText.InvalidPath + " " + path);
                 current = Path.Combine(current, segment);
                 if (File.Exists(current) || Directory.Exists(current))
                     Require((File.GetAttributes(current) & FileAttributes.ReparsePoint) == 0,
-                        "Linked paths are unsupported. Check " + current);
+                        MakerText.Linked + " " + current);
             }
         }
 
@@ -73,9 +73,9 @@ namespace VRCLearn.PackageMaker
             ValidateId(id);
             CheckPath(Tool);
             Require(Embedded() && Registered(id),
-                "Expected the embedded Package Maker and the new package.");
+                MakerText.MissingPackage);
             Require(!EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorUtility.scriptCompilationFailed,
-                "Wait for a successful compilation before removing Package Maker.");
+                MakerText.Compile);
             Directory.Delete(Tool, true);
             Client.Resolve();
         }
@@ -89,7 +89,7 @@ namespace VRCLearn.PackageMaker
         private static void ValidateId(string id)
         {
             Require(id.Length <= 214 && id != Maker && Regex.IsMatch(id, @"\A[a-z0-9][a-z0-9_-]*(\.[a-z0-9][a-z0-9_-]*)+\z"),
-                "Use a unique lowercase package ID such as com.studio.tool.");
+                MakerText.UniqueId);
         }
 
         internal PackagePlan(Options o)
@@ -97,12 +97,12 @@ namespace VRCLearn.PackageMaker
             options = o;
             ValidateId(o.id);
             CheckPath(o.Target);
-            Require(!Regex.IsMatch(o.id, @"\A(con|prn|aux|nul|com[1-9]|lpt[1-9])\."), "Use a portable package ID.");
+            Require(!Regex.IsMatch(o.id, @"\A(con|prn|aux|nul|com[1-9]|lpt[1-9])\."), MakerText.Portable);
             Require(!Directory.Exists(o.Target) && !File.Exists(o.Target) &&
-                !PackageInfo.GetAllRegisteredPackages().Any(p => p.name == o.id), "Package already exists.");
-            Require(Regex.IsMatch(o.version, @"\A(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}\z"), "Use a stable X.Y.Z version.");
+                !PackageInfo.GetAllRegisteredPackages().Any(p => p.name == o.id), MakerText.Exists);
+            Require(Regex.IsMatch(o.version, @"\A(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}\z"), MakerText.Stable);
             Require(!string.IsNullOrWhiteSpace(o.title) && !string.IsNullOrWhiteSpace(o.author) &&
-                Regex.IsMatch(o.email, @"\A[^@\s]+@[^@\s]+\z"), "Enter a display name, author and email.");
+                Regex.IsMatch(o.email, @"\A[^@\s]+@[^@\s]+\z"), MakerText.Identity);
             var manifest = new Manifest {
                 name = o.id, displayName = o.title, version = o.version, description = o.description,
                 author = new Author { name = o.author, email = o.email }
@@ -113,9 +113,9 @@ namespace VRCLearn.PackageMaker
             {
                 ConvertAssets(o, ref editor, ref runtime);
                 if (!o.initialize)
-                    Warnings.Add("Check that Git tracks the new package before committing the move.");
+                    Warnings.Add(MakerText.Track);
             }
-            Require(editor || runtime, "Select Editor or Runtime.");
+            Require(editor || runtime, MakerText.SelectLayout);
             if (runtime) AssemblyFolder("Runtime", false);
             if (editor) AssemblyFolder("Editor", runtime);
             if (o.initialize)
@@ -124,8 +124,8 @@ namespace VRCLearn.PackageMaker
                 if (o.remove)
                 {
                     CheckPath(Tool);
-                    Require(Embedded(), "Only the embedded tool can remove itself. Uncheck removal to continue.");
-                    Changes.Add("Delete after compilation   " + Tool + "/ (all contents)");
+                    Require(Embedded(), MakerText.Embedded);
+                    Changes.Add(MakerText.Delete + "   " + Tool + "/ " + MakerText.All);
                 }
             }
         }
@@ -136,7 +136,7 @@ namespace VRCLearn.PackageMaker
             folders.Add(path);
             if (!options.assemblies)
             {
-                Changes.Add("Directory   " + path);
+                Changes.Add(MakerText.DirectoryLabel + "   " + path);
                 return;
             }
             string name = options.id + "." + part;
@@ -152,7 +152,7 @@ namespace VRCLearn.PackageMaker
             CheckPath(src);
             CheckPath(src + ".meta");
             Require(src.StartsWith("Assets/", StringComparison.Ordinal) && Directory.Exists(src) &&
-                File.Exists(src + ".meta"), "Select an imported folder below Assets.");
+                File.Exists(src + ".meta"), MakerText.Imported);
             bool onlyEditor = src.Split('/').Any(IsEditor);
             string root = o.Target + (onlyEditor ? "/Editor" : "/Runtime");
             editor |= onlyEditor;
@@ -182,14 +182,14 @@ namespace VRCLearn.PackageMaker
                     }
                     else if (path.EndsWith(".asmdef", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".asmref", StringComparison.OrdinalIgnoreCase))
                     {
-                        Require(!o.assemblies, "Existing assembly in " + path + ". Disable assembly generation and review references.");
-                        Warnings.Add("Check assembly references in " + path);
+                        Require(!o.assemblies, string.Format(MakerText.AssemblyConflict, path));
+                        Warnings.Add(MakerText.References + " " + path);
                     }
                     else if (path.EndsWith(".cs"))
                     {
                         string code = File.ReadAllText(path);
-                        if (code.Contains("Assets/")) Warnings.Add("Check hardcoded asset paths in " + path);
-                        if (!inEditor && code.Contains("UnityEditor")) Warnings.Add("Check editor-only code in " + path);
+                        if (code.Contains("Assets/")) Warnings.Add(MakerText.Hardcoded + " " + path);
+                        if (!inEditor && code.Contains("UnityEditor")) Warnings.Add(MakerText.EditorOnly + " " + path);
                     }
                 }
             }
@@ -198,7 +198,7 @@ namespace VRCLearn.PackageMaker
                 bool direct = editors.Count == 1 && IsEditor(suffix.Substring(1));
                 Move(root + suffix, o.Target + "/Editor" + (direct ? "" : suffix));
             }
-            Warnings.Add("Review script and assembly references after moving assets. GUIDs are preserved.");
+            Warnings.Add(MakerText.ReviewReferences);
         }
 
         private static bool IsEditor(string name) => name.Equals("Editor", StringComparison.OrdinalIgnoreCase);
@@ -206,20 +206,20 @@ namespace VRCLearn.PackageMaker
         private void Move(string from, string to)
         {
             moves.Add((from, to));
-            Changes.Add("Move   " + from + " → " + to + "   (+ .meta)");
+            Changes.Add(MakerText.Move + "   " + from + " → " + to + "   (+ .meta)");
         }
 
         internal void Write(string path, string content)
         {
             CheckPath(path);
-            Require(!Directory.Exists(path), "Expected a file at " + path);
+            Require(!Directory.Exists(path), MakerText.FileExpected + " " + path);
             writes.Add(path, content);
-            Changes.Add((File.Exists(path) ? "Replace   " : "Create   ") + path);
+            Changes.Add((File.Exists(path) ? MakerText.Replace + "   " : MakerText.Create + "   ") + path);
         }
 
         internal void Apply()
         {
-            Require(!Directory.Exists(options.Target), "Target already exists.");
+            Require(!Directory.Exists(options.Target), MakerText.TargetExists);
             AssetDatabase.DisallowAutoRefresh();
             try
             {
