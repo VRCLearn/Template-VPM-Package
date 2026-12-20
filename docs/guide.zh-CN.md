@@ -14,6 +14,8 @@
 
 ## Initialize repository
 
+初始化时，工具会用作者和显示名称更新默认的公司名和产品名，并根据包 ID 和简介设置 Windows 包名和说明。预览中会列出新值。已自定义的字段保持不变。
+
 在模板副本中填写 GitHub 所有者/仓库名和主题色。检查发布工作流、Git 忽略规则、VPM 索引配置、更新日志、五语 README 和指南。只替换清单中列出的文件。
 
 在 **Theme scheme** 中选择配色方案，共 9 种，默认使用 **Tonal Spot**（调性点缀）。五语 README 会包含版本徽章及 VPM、UnityPackage、Git 三个按钮。按钮采用与发布页相同的配色，SVG 保存在 `docs/assets/buttons/`，移除工具后仍会保留。发布首个版本后，徽章和下载链接才会生效。

@@ -14,6 +14,8 @@ Select a folder under `Assets/`. Conversion moves its contents and `.meta` files
 
 ## Initialize repository
 
+Initialization updates the template’s default company and product names from the author and display name. The Windows package name and description use the package ID and description. The preview lists the new values. Customized fields stay unchanged.
+
 In a copy of this template, enter your GitHub owner/repository and theme color. Review the release workflow, Git rules, listing, changelog and five language versions of the README and guide. Only listed files are replaced.
 
 Choose one of nine schemes under **Theme scheme**. The default is **Tonal Spot**. The five READMEs include a release badge and buttons for VPM, UnityPackage and Git. The SVGs in `docs/assets/buttons/` use the same theme as the VPM site and remain after tool removal. The badge and download link need a published release.

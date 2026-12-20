@@ -167,11 +167,11 @@ namespace VRCLearn.PackageMaker
             "設定完成後移除 Package Maker");
 
         internal static string Overwrite => Pick(
-            "Replaces the template listing, release target, Git ignore rule, changelog and five sets of documentation and button images. Review the paths before applying.",
-            "配布リスト、公開対象、Git の除外設定、変更履歴、5 言語の文書とボタン画像を置き換えます。適用前にパスを確認してください。",
-            "목록, 배포 대상, Git 제외 규칙, 변경 기록 및 5개 언어의 문서와 버튼 이미지를 교체합니다. 적용 전에 경로를 확인하세요.",
-            "将替换索引配置、发布目标、Git 忽略规则、更新日志和五语文档及按钮图片。应用前请核对路径。",
-            "將取代索引設定、發佈目標、Git 忽略規則、變更紀錄及五種語言的文件與按鈕圖片。套用前請檢查路徑。");
+            "Updates default project settings and replaces the template listing, release target, Git ignore rule, changelog and five sets of documentation and button images. Review the paths before applying.",
+            "プロジェクト設定の既定値を更新し、配布リスト、公開対象、Git の除外設定、変更履歴、5 言語の文書とボタン画像を置き換えます。適用前にパスを確認してください。",
+            "프로젝트 설정의 기본값을 업데이트하고 목록, 배포 대상, Git 제외 규칙, 변경 기록 및 5개 언어의 문서와 버튼 이미지를 교체합니다. 적용 전에 경로를 확인하세요.",
+            "将更新工程设置中的默认值，替换索引配置、发布目标、Git 忽略规则、更新日志和五语文档及按钮图片。应用前请核对路径。",
+            "將更新專案設定中的預設值，取代索引設定、發佈目標、Git 忽略規則、變更紀錄及五種語言的文件與按鈕圖片。套用前請檢查路徑。");
 
         internal static string SelectSource => Pick(
             "Select a source folder.",

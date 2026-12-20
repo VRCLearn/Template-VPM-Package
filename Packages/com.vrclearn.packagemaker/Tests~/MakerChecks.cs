@@ -72,6 +72,8 @@ namespace VRCLearn.PackageMaker
             var plan = new PackagePlan(o);
             Require(!plan.Changes.Any(line => line.Contains("README")), "Unexpected repository edit.");
             plan.Apply();
+            Require(PlayerSettings.companyName == "DefaultCompany" && PlayerSettings.productName == "PackageMaker",
+                "Package-only creation changed project settings.");
             Debug.Log("QA create passed");
         }
 
@@ -79,9 +81,13 @@ namespace VRCLearn.PackageMaker
         {
             var o = new Options { title = "Fixture", author = "Maker", email = "maker@example.org",
                 id = Id, repository = "Studio/Fixture", initialize = true, scheme = ButtonScheme.FruitSalad, source = "Assets/Fixture" };
+            PlayerSettings.companyName = "Existing Studio";
             string guid = AssetDatabase.AssetPathToGUID("Assets/Fixture/Widget/Editor/Inspector.cs");
             Require(!string.IsNullOrEmpty(guid), "Missing asset GUID.");
             var plan = new PackagePlan(o);
+            Require(plan.Changes.Any(line => line.Contains("productName")) &&
+                !plan.Changes.Any(line => line.Contains("companyName")) && PlayerSettings.productName == "PackageMaker",
+                "Project settings preview changed or included customized values.");
             Require(plan.Warnings.Any(line => line.Contains(MakerText.Hardcoded)), "Missing warning.");
             plan.Apply();
             CheckFixture();
@@ -122,6 +128,9 @@ namespace VRCLearn.PackageMaker
         public static void Finish()
         {
             CheckFixture();
+            Require(PlayerSettings.companyName == "Existing Studio" && PlayerSettings.productName == "Fixture" &&
+                PlayerSettings.WSA.packageName == Id && PlayerSettings.WSA.applicationDescription == "Fixture",
+                "Unexpected project settings after reload.");
             RemoveTool(Id);
             Require(!File.Exists(PackagePlan.Tool + "/package.json") && Directory.Exists(PackagePlan.Tool + "/Editor"),
                 "Tool sources must remain available during recompilation.");

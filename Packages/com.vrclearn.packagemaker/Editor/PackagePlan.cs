@@ -31,6 +31,7 @@ namespace VRCLearn.PackageMaker
         private readonly Dictionary<string, string> writes = new Dictionary<string, string>();
         private readonly List<(string from, string to)> moves = new List<(string, string)>();
         private readonly List<string> folders = new List<string>();
+        private readonly List<Action> projectSettings = new List<Action>();
         private readonly Options options;
 
         [Serializable] internal class Author { public string name, email; }
@@ -133,6 +134,7 @@ namespace VRCLearn.PackageMaker
             if (o.initialize)
             {
                 RepositorySetup.Configure(this, o);
+                PlanProjectSettings(o);
                 if (o.remove)
                 {
                     CheckPath(Tool);
@@ -140,6 +142,28 @@ namespace VRCLearn.PackageMaker
                     Changes.Add(MakerText.Delete + "   " + Tool + "/ " + MakerText.All);
                 }
             }
+        }
+
+        private void PlanProjectSettings(Options o)
+        {
+            void Set(string field, string value, Action<string> apply)
+            {
+                Changes.Add(MakerText.Replace + "   ProjectSettings/ProjectSettings.asset · " + field + " → " + value);
+                projectSettings.Add(() => apply(value));
+            }
+
+            if (PlayerSettings.companyName == "DefaultCompany")
+                Set("companyName", o.author, value => PlayerSettings.companyName = value);
+            if (PlayerSettings.productName == "PackageMaker")
+                Set("productName", o.title, value => PlayerSettings.productName = value);
+            if (PlayerSettings.WSA.packageName == "PackageMaker")
+            {
+                string name = o.id.Replace('_', '-');
+                Set("metroPackageName", name.Substring(0, Math.Min(50, name.Length)), value => PlayerSettings.WSA.packageName = value);
+            }
+            if (PlayerSettings.WSA.applicationDescription == "PackageMaker")
+                Set("metroApplicationDescription", string.IsNullOrWhiteSpace(o.description) ? o.title : o.description,
+                    value => PlayerSettings.WSA.applicationDescription = value);
         }
 
         private void AssemblyFolder(string part, bool referenceRuntime)
@@ -248,6 +272,7 @@ namespace VRCLearn.PackageMaker
                     if (!string.IsNullOrEmpty(parent)) Directory.CreateDirectory(parent);
                     File.WriteAllText(file.Key, file.Value);
                 }
+                foreach (var apply in projectSettings) apply();
             }
             finally { AssetDatabase.AllowAutoRefresh(); }
             Client.Resolve();
