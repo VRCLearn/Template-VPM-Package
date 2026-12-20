@@ -33,6 +33,7 @@ namespace VRCLearn.PackageMaker
         private readonly List<string> folders = new List<string>();
         private readonly List<Action> projectSettings = new List<Action>();
         private readonly Options options;
+        private bool movesScripts;
 
         [Serializable] internal class Author { public string name, email; }
         [Serializable] private class Dependencies { }
@@ -221,8 +222,9 @@ namespace VRCLearn.PackageMaker
                         Require(!o.assemblies, string.Format(MakerText.AssemblyConflict, path));
                         Warnings.Add(MakerText.References + " " + path);
                     }
-                    else if (path.EndsWith(".cs"))
+                    else if (path.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
                     {
+                        movesScripts = true;
                         string code = File.ReadAllText(path);
                         if (code.Contains("Assets/")) Warnings.Add(MakerText.Hardcoded + " " + path);
                         if (!inEditor && code.Contains("UnityEditor")) Warnings.Add(MakerText.EditorOnly + " " + path);
@@ -253,9 +255,54 @@ namespace VRCLearn.PackageMaker
             Changes.Add((File.Exists(path) ? MakerText.Replace + "   " : MakerText.Create + "   ") + path);
         }
 
-        internal void Apply()
+        internal void Apply(Action<Exception> onConversionError = null)
         {
             Require(!Directory.Exists(options.Target), MakerText.TargetExists);
+            if (!movesScripts)
+            {
+                ApplyFiles();
+                Client.Resolve();
+                AssetDatabase.Refresh();
+                return;
+            }
+
+            // Register the destination before moving scripts so Unity sees both paths in one refresh.
+            string manifest = options.Target + "/package.json";
+            Directory.CreateDirectory(options.Target);
+            File.WriteAllText(manifest, writes[manifest]);
+            writes.Remove(manifest);
+            Events.registeredPackages += OnRegistered;
+            try { Client.Resolve(); }
+            catch
+            {
+                Events.registeredPackages -= OnRegistered;
+                throw;
+            }
+
+            void OnRegistered(PackageRegistrationEventArgs args)
+            {
+                if (!args.added.Any(p => p.name == options.id)) return;
+                Events.registeredPackages -= OnRegistered;
+                try
+                {
+                    Require(Registered(options.id), MakerText.MissingPackage);
+                    CheckPath(options.Target);
+                    CheckPath(options.source);
+                    ApplyFiles();
+                    AssetDatabase.Refresh();
+                    // The previous incremental compilation graph still names the old Assets paths.
+                    CompilationPipeline.RequestScriptCompilation(RequestScriptCompilationOptions.CleanBuildCache);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    onConversionError?.Invoke(e);
+                }
+            }
+        }
+
+        private void ApplyFiles()
+        {
             AssetDatabase.DisallowAutoRefresh();
             try
             {
@@ -275,8 +322,6 @@ namespace VRCLearn.PackageMaker
                 foreach (var apply in projectSettings) apply();
             }
             finally { AssetDatabase.AllowAutoRefresh(); }
-            Client.Resolve();
-            AssetDatabase.Refresh();
         }
     }
 }

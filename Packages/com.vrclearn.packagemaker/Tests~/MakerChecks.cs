@@ -89,10 +89,30 @@ namespace VRCLearn.PackageMaker
                 !plan.Changes.Any(line => line.Contains("companyName")) && PlayerSettings.productName == "PackageMaker",
                 "Project settings preview changed or included customized values.");
             Require(plan.Warnings.Any(line => line.Contains(MakerText.Hardcoded)), "Missing warning.");
+            SessionState.SetString("PMFixtureInspector", guid);
             plan.Apply();
+            Require(File.Exists(o.Target + "/package.json") && Directory.Exists(o.source),
+                "Scripts moved before the destination package was registered.");
+            foreach (var id in new[] { Maker, "../bad", Id })
+            {
+                o.id = id;
+                try { _ = new PackagePlan(o); }
+                catch (InvalidOperationException) { continue; }
+                throw new Exception("Accepted invalid ID " + id);
+            }
+            Debug.Log("QA conversion scheduled");
+        }
+
+        public static void Finish()
+        {
+            string target = "Packages/" + Id;
+            string guid = SessionState.GetString("PMFixtureInspector", "");
+            Require(Registered(Id) && !Directory.Exists("Assets/Fixture") && !File.Exists("Assets/Fixture.meta") &&
+                AssetDatabase.GUIDToAssetPath(guid) == target + "/Editor/Widget/Editor/Inspector.cs",
+                "The converted script did not retain its asset reference.");
             CheckFixture();
-            Require(File.ReadAllText(o.Target + "/Editor/Widget/Editor/Inspector.cs.meta").Contains(guid), "GUID changed.");
-            Require(File.ReadAllText(".github/workflows/release-package.yml").Contains(o.Target), "Wrong workflow.");
+            Require(File.ReadAllText(target + "/Editor/Widget/Editor/Inspector.cs.meta").Contains(guid), "GUID changed.");
+            Require(File.ReadAllText(".github/workflows/release-package.yml").Contains(target), "Wrong workflow.");
             Require(File.ReadAllText("Packages/.gitignore").Contains("!/" + Id + "/"), "Wrong Git rule.");
             Require(File.ReadAllText("source.json").Contains("studio.github.io/Fixture/index.json"), "Wrong index.");
             Require(File.ReadAllText("source.json").Contains("\"fruit-salad\""), "Wrong theme variant.");
@@ -102,7 +122,7 @@ namespace VRCLearn.PackageMaker
             {
                 bool root = locale == "en-US";
                 string text = File.ReadAllText(root ? "README.md" : "docs/README." + locale + ".md");
-                Require(text.Contains("https://github.com/Studio/Fixture.git?path=/" + o.Target) &&
+                Require(text.Contains("https://github.com/Studio/Fixture.git?path=/" + target) &&
                     text.Contains("img.shields.io/github/v/release/Studio/Fixture") &&
                     text.Contains("https://github.com/Studio/Fixture/releases/latest") &&
                     !text.Contains(Maker), "Wrong links in " + locale);
@@ -115,19 +135,7 @@ namespace VRCLearn.PackageMaker
                     previous = index;
                 }
             }
-            foreach (var id in new[] { Maker, "../bad", Id })
-            {
-                o.id = id;
-                try { _ = new PackagePlan(o); }
-                catch (InvalidOperationException) { continue; }
-                throw new Exception("Accepted invalid ID " + id);
-            }
             Debug.Log("QA conversion passed");
-        }
-
-        public static void Finish()
-        {
-            CheckFixture();
             Require(PlayerSettings.companyName == "Existing Studio" && PlayerSettings.productName == "Fixture" &&
                 PlayerSettings.WSA.packageName == Id && PlayerSettings.WSA.applicationDescription == "Fixture",
                 "Unexpected project settings after reload.");

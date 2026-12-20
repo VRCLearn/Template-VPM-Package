@@ -197,7 +197,13 @@ namespace VRCLearn.PackageMaker
             var current = Build();
             PackagePlan.Require(current.Changes.SequenceEqual(preview.Changes) && current.Warnings.SequenceEqual(preview.Warnings),
                 MakerText.Changed);
-            current.Apply();
+            current.Apply(e =>
+            {
+                if (!this) return;
+                created = false;
+                error = e.Message;
+                Repaint();
+            });
             created = true;
             preview = null;
             scroll = Vector2.zero;
