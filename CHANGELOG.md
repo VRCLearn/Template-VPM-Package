@@ -1,16 +1,11 @@
 # Changelog
 
-## [Unreleased]
-
-### Added
-
-- Use Package Maker in English, Japanese, Korean, Simplified Chinese or Traditional Chinese. The editor remembers your language choice.
-
 ## [1.0.0] - 2026-12-21
 
 ### Added
 
 - Create VPM packages and convert Unity asset folders with **Tools → VRCLearn → Package Maker**.
+- Use Package Maker in English, Japanese, Korean, Simplified Chinese or Traditional Chinese. The editor remembers your language choice.
 - Preview repository changes and generate publishing settings and documentation in five languages.
 - Generate localized README files with a version badge, VPM and UnityPackage buttons, and Git installation instructions.
 - Choose any of the nine VPM color schemes for the website and matching light and dark README buttons. Button assets remain in the project after setup.
