@@ -16,6 +16,8 @@
 
 在模板副本中填写 GitHub 所有者/仓库名和主题色。检查发布工作流、Git 忽略规则、VPM 索引配置、更新日志、五语 README 和指南。只替换清单中列出的文件。
 
+在 **Theme scheme** 中选择 **Tonal Spot**（调性点缀）或 **Vibrant**（鲜艳）。五语 README 会包含版本徽章及 VPM、UnityPackage、Git 三个按钮。按钮采用与发布页相同的配色，SVG 保存在 `docs/assets/buttons/`，移除工具后仍会保留。发布首个版本后，徽章和下载链接才会生效。
+
 应用前请检查变更。此操作不备份，也不能撤销。编译成功后，点击移除按钮会永久删除整个嵌入式工具目录，包括本地修改。要保留工具，请取消勾选或关闭窗口。发布需另外执行。
 
 [Package Maker](README.zh-CN.md) · [VPM Template Docs](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/zh-CN/package.md)

@@ -21,7 +21,7 @@ namespace VRCLearn.PackageMaker
             public Theme theme;
         }
 
-        [Serializable] private class Theme { public string color; }
+        [Serializable] private class Theme { public string color, variant; }
 
         internal static void Configure(PackagePlan plan, Options o)
         {
@@ -44,7 +44,7 @@ namespace VRCLearn.PackageMaker
             var listing = new Listing {
                 name = o.title, id = o.id + ".listing", url = site + "index.json", description = o.description,
                 author = new Author { name = o.author, email = o.email }, githubRepos = new[] { o.repository },
-                theme = new Theme { color = o.color }
+                theme = new Theme { color = o.color, variant = o.scheme == ButtonScheme.Vibrant ? "vibrant" : "tonal-spot" }
             };
             plan.Write("source.json", JsonUtility.ToJson(listing, true) + "\n");
             plan.Write("CHANGELOG.md", "# Changelog\n\n## [" + o.version + "] - " +
@@ -55,6 +55,7 @@ namespace VRCLearn.PackageMaker
 
         private static void Documents(PackagePlan plan, Options o, string site)
         {
+            var buttons = new ReadmeButtons(o);
             var languages = new[] {
                 ("en-US", "English", "Getting started", "Installation", "Usage"),
                 ("ja-JP", "日本語", "はじめに", "インストール", "使い方"),
@@ -70,8 +71,13 @@ namespace VRCLearn.PackageMaker
                 string links = string.Join(" · ", languages.Select(lang => lang.Item1 == code ?
                     "**" + name + "**" : "[" + lang.Item2 + "](" +
                     (lang.Item1 == "en-US" ? "../README.md" : docs + "README." + lang.Item1 + ".md") + ")"));
-                plan.Write(readme, "# " + o.title + "\n\n" + links + "\n\n" + o.description +
-                    "\n\n[" + install + "](" + site + ") · [" + guide + "](" + docs + "guide." + code + ".md)\n");
+                string header = buttons.Header(plan, code, docs, site, o.repository, out string gitSection);
+                string gitUrl = "https://github.com/" + o.repository + ".git?path=/" + o.Target;
+                string description = string.IsNullOrWhiteSpace(o.description) ? "" : o.description + "\n\n";
+                plan.Write(readme, "<h1 align=\"center\">" + System.Net.WebUtility.HtmlEncode(o.title) +
+                    "</h1>\n\n" + links + "\n\n" + header + description +
+                    "[" + guide + "](" + docs + "guide." + code + ".md)\n\n" +
+                    gitSection + "```text\n" + gitUrl + "\n```\n");
                 plan.Write("docs/guide." + code + ".md", "# " + guide + "\n\n[" + o.title + "](" +
                     (root ? "../README.md" : "README." + code + ".md") + ")\n\n## " + install +
                     "\n\n[" + o.id + "](" + site + ")\n\n## " + usage + "\n");

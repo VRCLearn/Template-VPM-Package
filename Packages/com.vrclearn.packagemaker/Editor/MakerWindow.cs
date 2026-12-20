@@ -109,9 +109,10 @@ namespace VRCLearn.PackageMaker
             if (data.initialize)
             {
                 data.repository = EditorGUILayout.TextField("GitHub owner/repo", data.repository).Trim();
+                data.scheme = (ButtonScheme)EditorGUILayout.EnumPopup("Theme scheme", data.scheme);
                 data.color = EditorGUILayout.TextField("Theme color", data.color).Trim();
                 data.remove = EditorGUILayout.ToggleLeft("Remove Package Maker after setup", data.remove);
-                EditorGUILayout.HelpBox("Replaces the template listing, release target, Git ignore rule, changelog and five sets of documentation. Review the paths before applying.", MessageType.Warning);
+                EditorGUILayout.HelpBox("Replaces the template listing, release target, Git ignore rule, changelog and five sets of documentation and button images. Review the paths before applying.", MessageType.Warning);
             }
             if (EditorGUI.EndChangeCheck()) error = null;
         }
