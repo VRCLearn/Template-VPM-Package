@@ -1,17 +1,22 @@
-# VRCLearn Package Example
+<h1 align="center">VRCLearn Package Maker</h1>
 
 **English** · [日本語](docs/README.ja-JP.md) · [한국어](docs/README.ko-KR.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md)
 
-A small editor tool for Unity 2022.3 or later. **Tools → VRCLearn → Package Example** displays the running Unity version. It leaves scenes and project settings unchanged.
+<p align="center">
+  <a href="https://github.com/VRCLearn/Template-VPM-Package/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Template-VPM-Package?label=version&amp;color=0062a0" alt="Package Maker version"></a>
+</p>
 
-[Package site](https://vrclearn.github.io/Template-VPM-Package/) · [VPM index](https://vrclearn.github.io/Template-VPM-Package/index.json) · [Releases](https://github.com/VRCLearn/Template-VPM-Package/releases) · [Changelog](CHANGELOG.md)
+<p align="center">
+  <a href="https://vrclearn.github.io/Template-VPM-Package/"><img src="Packages/com.vrclearn.packagemaker/Documentation~/buttons/en-US/vpm.svg" alt="Install with VPM"></a>
+  <a href="https://github.com/VRCLearn/Template-VPM-Package/releases/latest"><img src="Packages/com.vrclearn.packagemaker/Documentation~/buttons/en-US/download.svg" alt="Download .unitypackage"></a>
+</p>
 
-## Development
+Create a VPM package, convert an existing Unity asset folder, or prepare a template repository for its first release.
 
-[Verify the example package](docs/guide.en-US.md) and find the files to edit.
+**Unity 2022.3+** · Tools → VRCLearn → Package Maker
 
-The [embedded package](Packages/com.vrclearn.example/) contains the editor assembly and its manifest. The [package guide](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/en-US/package.md) covers creating your own package and publishing a release.
+[Open the guide](docs/guide.en-US.md) · [VPM](https://vrclearn.github.io/Template-VPM-Package/index.json) · [Releases](https://github.com/VRCLearn/Template-VPM-Package/releases) · [Changelog](CHANGELOG.md)
 
 ## License
 
-Choose either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE) (`MIT OR Apache-2.0`).
+[MIT](LICENSE-MIT) OR [Apache-2.0](LICENSE-APACHE)

@@ -1,17 +1,22 @@
-# VRCLearn パッケージのサンプル
+<h1 align="center">VRCLearn Package Maker</h1>
 
 [English](../README.md) · **日本語** · [한국어](README.ko-KR.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-Unity 2022.3 以降で **Tools → VRCLearn → Package Example** を選ぶと、実行中の Unity のバージョンが表示されます。シーンやプロジェクト設定は変更されません。
+<p align="center">
+  <a href="https://github.com/VRCLearn/Template-VPM-Package/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Template-VPM-Package?label=version&amp;color=0062a0" alt="Package Maker version"></a>
+</p>
 
-[パッケージサイト](https://vrclearn.github.io/Template-VPM-Package/) · [VPM インデックス](https://vrclearn.github.io/Template-VPM-Package/index.json) · [リリース](https://github.com/VRCLearn/Template-VPM-Package/releases) · [変更履歴](../CHANGELOG.md)
+<p align="center">
+  <a href="https://vrclearn.github.io/Template-VPM-Package/"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/buttons/ja-JP/vpm.svg" alt="VPM でインストール"></a>
+  <a href="https://github.com/VRCLearn/Template-VPM-Package/releases/latest"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/buttons/ja-JP/download.svg" alt=".unitypackage をダウンロード"></a>
+</p>
 
-## 開発
+VPM パッケージの新規作成、既存の Unity アセットの変換、公開用リポジトリの初期設定ができます。
 
-[サンプルパッケージの動作確認](guide.ja-JP.md)
+**Unity 2022.3+** · Tools → VRCLearn → Package Maker
 
-[埋め込みパッケージ](../Packages/com.vrclearn.example/)にはエディター用アセンブリとマニフェストがあります。独自のパッケージを作成して公開する手順は[パッケージガイド](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/ja-JP/package.md)をご覧ください。
+[使い方](guide.ja-JP.md) · [VPM](https://vrclearn.github.io/Template-VPM-Package/index.json) · [リリース](https://github.com/VRCLearn/Template-VPM-Package/releases) · [変更履歴](../CHANGELOG.md)
 
-## ライセンス
+## License
 
-[MIT ライセンス](../LICENSE-MIT) または [Apache License 2.0](../LICENSE-APACHE) を選べます。
+[MIT](../LICENSE-MIT) OR [Apache-2.0](../LICENSE-APACHE)

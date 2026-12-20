@@ -1,23 +1,21 @@
-# サンプルパッケージの動作確認
+# 使い方
 
 [English](guide.en-US.md) · **日本語** · [한국어](guide.ko-KR.md) · [简体中文](guide.zh-CN.md) · [繁體中文](guide.zh-TW.md)
 
-Unity 2022.3 以降でリポジトリのルートを開きます。コンパイルが終わったら **Tools → VRCLearn → Package Example** を選び、ダイアログに現在の Unity バージョンが表示されるか確認します。
+Unity 2022.3 以降でリポジトリのルートを開きます。別のプロジェクトでは VPM からインストールし、**Tools → VRCLearn → Package Maker** を開きます。
 
-メニューがない場合は、Console のコンパイルエラーと、Package Manager の **In Project** に **VRCLearn Package Example** があるかを確認します。
+## Create package
 
-## 開発プロジェクトの VPM 依存関係
+パッケージ ID、表示名、安定版のバージョン、作者名、公開用メールアドレスを入力します。Editor と Runtime は両方選べます。アセンブリ定義の生成は任意です。
 
-[プロジェクトのマニフェスト](../Packages/vpm-manifest.json)は初期状態では空です。VRChat SDK、Bootstrap、Resolver は同梱していません。VPM パッケージを追加した場合は、Unity を開く前に ALCOMD や VCC で依存関係を復元してください。
+## Convert assets
 
-## 変更するファイル
+`Assets/` 内のフォルダーを選択します。ファイルを `.meta` と一緒に移動し、Editor フォルダーを分離します。固定パスと参照を確認し、既存のアセンブリ定義がある場合は生成をオフにしてください。
 
-- [メニューコマンド](../Packages/com.vrclearn.example/Editor/PackageExample.cs)でダイアログの内容を変更し、保存して再コンパイル後にコマンドを実行します。
-- [マニフェスト](../Packages/com.vrclearn.example/package.json)でパッケージ名、表示名、バージョンを設定します。フォルダー名はパッケージ ID に合わせます。
-- パッケージ名を変えたら、[`Packages/.gitignore`](../Packages/.gitignore) と [`.github/workflows/release-package.yml`](../.github/workflows/release-package.yml) の `package` にある `com.vrclearn.example` も置き換えます。前者は Git に含めるソース、後者は公開するパッケージを指定します。
-- [source.json](../source.json) でカタログ URL と GitHub リポジトリを指定します。カタログは `githubRepos` の各リポジトリから公開済みのリリースを取得します。
-- 公開予定のバージョンに合わせて[変更履歴](../CHANGELOG.md)を更新します。
+## Initialize repository
 
-リポジトリ用のガイドと画像は `docs/` に置きます。ZIP に含める資料は埋め込みパッケージ内の `Documentation~/` に置きます。手動インポート用の UnityPackage には末尾が `~` のフォルダーは含まれません。
+テンプレートのコピーで GitHub の所有者名/リポジトリ名とテーマカラーを入力します。公開ワークフロー、Git の除外設定、配布リスト、変更履歴、5 言語の README とガイドを確認します。一覧のファイルだけが置き換わります。
 
-[パッケージ公開ガイド](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/ja-JP/package.md)
+適用前に変更を確認してください。バックアップや取り消しはありません。コンパイル後に削除ボタンを押すと、ローカルの変更を含めてツールのフォルダーが削除されます。残す場合はチェックを外すか、ウィンドウを閉じます。公開は別途行います。
+
+[Package Maker](README.ja-JP.md) · [VPM Template Docs](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/ja-JP/package.md)

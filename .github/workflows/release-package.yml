@@ -14,5 +14,5 @@ jobs:
             actions: write
         uses: VRCLearn/VPM-Builder-Action/.github/workflows/release-package.yml@86280ba91c8036e5ce24d9c934bb9c305a662568
         with:
-            package: Packages/com.vrclearn.example
+            package: Packages/com.vrclearn.packagemaker
             refresh-listing: true

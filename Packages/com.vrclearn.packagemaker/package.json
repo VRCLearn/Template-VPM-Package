@@ -1,0 +1,42 @@
+{
+    "name": "com.vrclearn.packagemaker",
+    "displayName": "VRCLearn Package Maker",
+    "version": "1.0.0",
+    "unity": "2022.3",
+    "description": "Create VPM packages, convert Unity assets and prepare a repository for publishing.",
+    "author": {
+        "name": "VRCLearn",
+        "email": "vpm@vrclearn.com",
+        "url": "https://github.com/VRCLearn"
+    },
+    "license": "MIT OR Apache-2.0",
+    "keywords": [
+        "unity",
+        "vpm",
+        "editor",
+        "package"
+    ],
+    "vpmDependencies": {},
+    "localizations": {
+        "en-US": {
+            "displayName": "VRCLearn Package Maker",
+            "description": "Create VPM packages, convert Unity assets and prepare a repository for publishing."
+        },
+        "zh-CN": {
+            "displayName": "VRCLearn Package Maker",
+            "description": "创建 VPM 软件包，将 Unity 资源转换为包，并配置发布仓库。"
+        },
+        "zh-TW": {
+            "displayName": "VRCLearn Package Maker",
+            "description": "建立 VPM 套件、轉換 Unity 資源並設定發佈儲存庫。"
+        },
+        "ja-JP": {
+            "displayName": "VRCLearn Package Maker",
+            "description": "VPM パッケージの作成、Unity アセットの変換、公開用リポジトリの設定ができます。"
+        },
+        "ko-KR": {
+            "displayName": "VRCLearn Package Maker",
+            "description": "VPM 패키지를 만들고 Unity 에셋을 변환하고 배포 저장소를 설정합니다."
+        }
+    }
+}

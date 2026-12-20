@@ -1,23 +1,21 @@
-# 验证示例软件包
+# 使用指南
 
 [English](guide.en-US.md) · [日本語](guide.ja-JP.md) · [한국어](guide.ko-KR.md) · **简体中文** · [繁體中文](guide.zh-TW.md)
 
-使用 Unity 2022.3 或更高版本打开仓库根目录。编译完成后，选择 **Tools → VRCLearn → Package Example**，确认弹窗显示当前 Unity 版本。
+用 Unity 2022.3 或更高版本打开仓库根目录。在其他工程中可通过 VPM 安装。选择 **Tools → VRCLearn → Package Maker**。
 
-找不到菜单时，检查 Console 中的编译错误，并确认 Package Manager 的 **In Project** 列表中有 **VRCLearn Package Example**。
+## Create package
 
-## 开发工程的 VPM 依赖
+填写包 ID、显示名称、正式版本号、作者和公开邮箱。选择 Editor、Runtime 或两者，可选生成程序集定义。
 
-[工程清单](../Packages/vpm-manifest.json)初始不含依赖。示例未预装 VRChat SDK、Bootstrap 或 Resolver。添加 VPM 依赖后，其他开发者克隆仓库时，可先用 ALCOMD 或 VCC 恢复依赖，再打开 Unity。
+## Convert assets
 
-## 需要修改的文件
+选择 `Assets/` 下的文件夹。工具会连同 `.meta` 一起移动资源，分离 Editor 目录。请检查硬编码路径和程序集引用。已有程序集定义时请关闭自动生成。
 
-- 编辑[菜单命令](../Packages/com.vrclearn.example/Editor/PackageExample.cs)中的弹窗内容。保存并等待 Unity 重新编译，再次执行命令。
-- 在[清单文件](../Packages/com.vrclearn.example/package.json)中设置包名、显示名称和版本号。软件包文件夹名称应与包 ID 一致。
-- 重命名软件包时，请同时替换 [`Packages/.gitignore`](../Packages/.gitignore) 和 [`.github/workflows/release-package.yml`](../.github/workflows/release-package.yml) 的 `package` 参数中的 `com.vrclearn.example`。前者让 Git 收录包源码，后者指定要发布的包。
-- 在 [source.json](../source.json) 中设置目录地址和 GitHub 仓库。目录会读取 `githubRepos` 中各仓库的公开发行版。
-- 为即将发布的版本更新[更新日志](../CHANGELOG.md)。
+## Initialize repository
 
-仓库指南和图片放在 `docs/`。需随 ZIP 分发的文档放在嵌入式软件包的 `Documentation~/`。手动导入用的 UnityPackage 不包含以 `~` 结尾的目录。
+在模板副本中填写 GitHub 所有者/仓库名和主题色。检查发布工作流、Git 忽略规则、VPM 索引配置、更新日志、五语 README 和指南。只替换清单中列出的文件。
 
-[软件包发布指南](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/zh-CN/package.md)
+应用前请检查变更。此操作不备份，也不能撤销。编译成功后，点击移除按钮会永久删除整个嵌入式工具目录，包括本地修改。要保留工具，请取消勾选或关闭窗口。发布需另外执行。
+
+[Package Maker](README.zh-CN.md) · [VPM Template Docs](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/zh-CN/package.md)

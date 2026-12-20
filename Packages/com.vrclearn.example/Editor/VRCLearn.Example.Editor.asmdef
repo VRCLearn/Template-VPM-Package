@@ -1,5 +1,0 @@
-{
-    "name": "VRCLearn.Example.Editor",
-    "rootNamespace": "VRCLearn.Example",
-    "includePlatforms": ["Editor"]
-}

@@ -1,17 +1,22 @@
-# VRCLearn 套件範例
+<h1 align="center">VRCLearn Package Maker</h1>
 
 [English](../README.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [简体中文](README.zh-CN.md) · **繁體中文**
 
-適用於 Unity 2022.3 或更新版本。選擇 **Tools → VRCLearn → Package Example** 即可查看目前的 Unity 版本。此操作不會修改場景或專案設定。
+<p align="center">
+  <a href="https://github.com/VRCLearn/Template-VPM-Package/releases/latest"><img src="https://img.shields.io/github/v/release/VRCLearn/Template-VPM-Package?label=version&amp;color=0062a0" alt="Package Maker version"></a>
+</p>
 
-[套件網站](https://vrclearn.github.io/Template-VPM-Package/) · [VPM 索引](https://vrclearn.github.io/Template-VPM-Package/index.json) · [發行版本](https://github.com/VRCLearn/Template-VPM-Package/releases) · [變更紀錄](../CHANGELOG.md)
+<p align="center">
+  <a href="https://vrclearn.github.io/Template-VPM-Package/"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/buttons/zh-TW/vpm.svg" alt="透過 VPM 安裝"></a>
+  <a href="https://github.com/VRCLearn/Template-VPM-Package/releases/latest"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/buttons/zh-TW/download.svg" alt="下載 .unitypackage"></a>
+</p>
 
-## 開發
+建立 VPM 套件、轉換既有的 Unity 資源，或為範本儲存庫設定首次發佈。
 
-[驗證範例套件](guide.zh-TW.md)
+**Unity 2022.3+** · Tools → VRCLearn → Package Maker
 
-[內嵌套件](../Packages/com.vrclearn.example/)包含編輯器組件與資訊清單。建立及發布自己的套件時，請參閱[套件指南](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/zh-TW/package.md)。
+[使用指南](guide.zh-TW.md) · [VPM](https://vrclearn.github.io/Template-VPM-Package/index.json) · [發行版本](https://github.com/VRCLearn/Template-VPM-Package/releases) · [更新記錄](../CHANGELOG.md)
 
-## 授權條款
+## License
 
-可選用 [MIT 授權條款](../LICENSE-MIT) 或 [Apache License 2.0](../LICENSE-APACHE)。
+[MIT](../LICENSE-MIT) OR [Apache-2.0](../LICENSE-APACHE)

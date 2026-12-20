@@ -1,0 +1,5 @@
+{
+    "name": "VRCLearn.PackageMaker.Editor",
+    "rootNamespace": "VRCLearn.PackageMaker",
+    "includePlatforms": ["Editor"]
+}

@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.vrclearn.example": {
-      "version": "file:com.vrclearn.example",
+    "com.vrclearn.packagemaker": {
+      "version": "file:com.vrclearn.packagemaker",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}

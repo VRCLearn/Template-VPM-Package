@@ -1,23 +1,21 @@
-# Verify the example package
+# Open the guide
 
 **English** · [日本語](guide.ja-JP.md) · [한국어](guide.ko-KR.md) · [简体中文](guide.zh-CN.md) · [繁體中文](guide.zh-TW.md)
 
-Open the repository root in Unity 2022.3 or later. Wait for the Editor to finish compiling, then choose **Tools → VRCLearn → Package Example**. A dialog should show the Unity version you are running.
+Open the repository root in Unity 2022.3 or later. For use in another project, install the package from the VPM index. Choose **Tools → VRCLearn → Package Maker**.
 
-If the menu item is missing, check the Console for compilation errors and confirm that **VRCLearn Package Example** appears under **In Project** in Package Manager.
+## Create package
 
-## VPM project dependencies
+Enter the package ID, display name, stable version, author and public email. Choose Editor, Runtime or both. Assembly definitions are optional.
 
-The [project manifest](../Packages/vpm-manifest.json) starts empty. The example includes no VRChat SDK, Bootstrap or Resolver. If you add VPM dependencies, restore them with a VPM client such as ALCOMD or VCC before opening Unity.
+## Convert assets
 
-## Where to make changes
+Select a folder under `Assets/`. Conversion moves its contents and `.meta` files. Editor folders are separated from runtime assets. Review hardcoded paths and assembly references. Disable generation if you have existing assembly definitions.
 
-- Edit the [menu command](../Packages/com.vrclearn.example/Editor/PackageExample.cs) to change the dialog. Save the file and run the command again after Unity recompiles.
-- Set the package name, display name and version in the [package manifest](../Packages/com.vrclearn.example/package.json). Keep the embedded package folder name aligned with the package ID.
-- When you rename the package, replace `com.vrclearn.example` in [`Packages/.gitignore`](../Packages/.gitignore) and in the `package` input of [`.github/workflows/release-package.yml`](../.github/workflows/release-package.yml). The first rule keeps your sources under version control. The second selects the package to publish.
-- Set the catalog URL and GitHub repository in [source.json](../source.json). The catalog reads published releases from the repositories in `githubRepos`.
-- Update the [changelog](../CHANGELOG.md) for the version you plan to publish.
+## Initialize repository
 
-Keep repository guides and their images in `docs/`. Put documentation that ships in the package ZIP in `Documentation~/` inside the embedded package. The manual UnityPackage importer skips folders ending in `~`.
+In a copy of this template, enter your GitHub owner/repository and theme color. Review the release workflow, Git rules, listing, changelog and five language versions of the README and guide. Only listed files are replaced.
 
-See the [package publishing guide](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/en-US/package.md) for the release workflow.
+Review the changes before applying. There is no backup or Undo. After successful compilation, the removal button permanently deletes the embedded tool folder including local edits. Uncheck removal or close the window to keep it. Publish separately.
+
+[Package Maker](../README.md) · [VPM Template Docs](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/en-US/package.md)
