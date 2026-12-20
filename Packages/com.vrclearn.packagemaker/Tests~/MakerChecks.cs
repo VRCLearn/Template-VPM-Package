@@ -123,6 +123,8 @@ namespace VRCLearn.PackageMaker
         {
             CheckFixture();
             RemoveTool(Id);
+            Require(!File.Exists(PackagePlan.Tool + "/package.json") && Directory.Exists(PackagePlan.Tool + "/Editor"),
+                "Tool sources must remain available during recompilation.");
             Debug.Log("QA removal passed");
         }
     }

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEditor;
+using UnityEditor.Compilation;
 using UnityEditor.PackageManager;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 using UnityEngine;
@@ -76,8 +77,19 @@ namespace VRCLearn.PackageMaker
                 MakerText.MissingPackage);
             Require(!EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorUtility.scriptCompilationFailed,
                 MakerText.Compile);
-            Directory.Delete(Tool, true);
+            // Unity can still compile the previous assembly graph while resolving packages.
+            // Unregister the manifest first and keep its sources until that compilation ends.
+            File.Delete(Tool + "/package.json");
+            CompilationPipeline.compilationFinished += FinishRemoval;
             Client.Resolve();
+        }
+
+        private static void FinishRemoval(object context)
+        {
+            CompilationPipeline.compilationFinished -= FinishRemoval;
+            CheckPath(Tool);
+            Require(!File.Exists(Tool + "/package.json"), MakerText.Embedded);
+            Directory.Delete(Tool, true);
         }
 
         internal static bool Registered(string id)
