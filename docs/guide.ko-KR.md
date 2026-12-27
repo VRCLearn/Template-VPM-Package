@@ -20,6 +20,8 @@ Unity 2022.3 이상에서 저장소 루트를 엽니다. 다른 프로젝트에�
 
 **Theme scheme** 에서 9가지 색 구성표 중 하나를 선택하세요. 기본값은 **Tonal Spot** 입니다. 5개 언어의 README에 버전 배지와 VPM, UnityPackage, Git 버튼이 추가됩니다. 배포 사이트와 같은 색상의 SVG는 `docs/assets/buttons/`에 저장되며 도구를 삭제해도 유지됩니다. 배지와 다운로드 링크는 릴리스 공개 후 작동합니다.
 
+초기화 전에 원하는 이미지를 추가하세요. 84px 아이콘은 `docs/assets/icon.png`, 전체 너비 제목 배너는 `docs/assets/demos/<locale>/overview.svg`, 사용 예시는 `docs/assets/demos/<locale>/demo.svg`에 저장하세요. `<locale>` 자리에 `ko-KR` 같은 언어 코드를 넣으세요. 배너가 없으면 패키지 이름이 제목으로 표시되며 나머지 이미지는 파일이 있을 때만 표시됩니다.
+
 적용 전에 변경 사항을 확인하세요. 백업이나 실행 취소는 지원하지 않습니다. 컴파일 후 제거 버튼을 누르면 로컬 변경 사항을 포함한 도구 폴더가 영구 삭제됩니다. 유지하려면 선택을 해제하거나 창을 닫으세요. 배포는 별도로 진행합니다.
 
 [Package Maker](README.ko-KR.md) · [VPM Template Docs](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/ko-KR/package.md)

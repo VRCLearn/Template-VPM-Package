@@ -20,6 +20,8 @@
 
 在 **Theme scheme** 中选择配色方案，共 9 种，默认使用 **Tonal Spot**（调性点缀）。五语 README 会包含版本徽章及 VPM、UnityPackage、Git 三个按钮。按钮采用与发布页相同的配色，SVG 保存在 `docs/assets/buttons/`，移除工具后仍会保留。发布首个版本后，徽章和下载链接才会生效。
 
+初始化前可按需添加图片。将 84 像素图标放在 `docs/assets/icon.png`，通栏标题图放在 `docs/assets/demos/<locale>/overview.svg`，使用演示图放在 `docs/assets/demos/<locale>/demo.svg`。将 `<locale>` 换成 `zh-CN` 等语言代码。没有标题图时显示包名，其他图片缺失时自动省略。
+
 应用前请检查变更。此操作不备份，也不能撤销。编译成功后，点击移除按钮会永久删除整个嵌入式工具目录，包括本地修改。要保留工具，请取消勾选或关闭窗口。发布需另外执行。
 
 [Package Maker](README.zh-CN.md) · [VPM Template Docs](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/zh-CN/package.md)

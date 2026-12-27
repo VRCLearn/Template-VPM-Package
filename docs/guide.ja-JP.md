@@ -20,6 +20,8 @@ Unity 2022.3 以降でリポジトリのルートを開きます。別のプロ�
 
 **Theme scheme** で 9 種類の配色から選びます。既定は **Tonal Spot** です。5 言語の README にバージョンバッジと VPM、UnityPackage、Git のボタンが追加されます。配布サイトと同じ配色の SVG は `docs/assets/buttons/` に保存され、ツールを削除しても残ります。バッジとダウンロードリンクはリリース公開後に利用できます。
 
+初期化前に、必要な画像を配置します。84 px のアイコンは `docs/assets/icon.png`、全幅のタイトルバナーは `docs/assets/demos/<locale>/overview.svg`、使用例は `docs/assets/demos/<locale>/demo.svg` に置きます。`<locale>` は `ja-JP` などの言語コードに置き換えてください。バナーがない場合はパッケージ名がタイトルになり、ほかの画像も存在する場合のみ表示されます。
+
 適用前に変更を確認してください。バックアップや取り消しはありません。コンパイル後に削除ボタンを押すと、ローカルの変更を含めてツールのフォルダーが削除されます。残す場合はチェックを外すか、ウィンドウを閉じます。公開は別途行います。
 
 [Package Maker](README.ja-JP.md) · [VPM Template Docs](https://github.com/VRCLearn/VPM-Template-Docs/blob/main/ja-JP/package.md)
