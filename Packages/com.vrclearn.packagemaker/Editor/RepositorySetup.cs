@@ -68,20 +68,43 @@ namespace VRCLearn.PackageMaker
                 bool root = code == "en-US";
                 string docs = root ? "docs/" : "";
                 string readme = root ? "README.md" : "docs/README." + code + ".md";
-                string links = string.Join(" · ", languages.Select(lang => lang.Item1 == code ?
-                    "**" + name + "**" : "[" + lang.Item2 + "](" +
-                    (lang.Item1 == "en-US" ? "../README.md" : docs + "README." + lang.Item1 + ".md") + ")"));
+                const string gap = " &nbsp; · &nbsp; ";
+                string links = string.Join("&nbsp;·&nbsp;", languages.Select(lang => lang.Item1 == code ?
+                    "<strong>" + name + "</strong>" : "<a href=\"" +
+                    (lang.Item1 == "en-US" ? "../README.md" : docs + "README." + lang.Item1 + ".md") +
+                    "\">" + lang.Item2 + "</a>"));
                 string header = buttons.Header(plan, code, docs, site, o.repository, out string gitSection);
                 string gitUrl = "https://github.com/" + o.repository + ".git?path=/" + o.Target;
-                string description = string.IsNullOrWhiteSpace(o.description) ? "" : o.description + "\n\n";
-                plan.Write(readme, "<h1 align=\"center\">" + System.Net.WebUtility.HtmlEncode(o.title) +
-                    "</h1>\n\n" + links + "\n\n" + header + description +
-                    "[" + guide + "](" + docs + "guide." + code + ".md)\n\n" +
+                string title = System.Net.WebUtility.HtmlEncode(o.title);
+                string icon = Artwork(docs, "icon.png", title, "84");
+                string banner = Artwork(docs, "demos/" + code + "/overview.svg", title, "100%");
+                string demo = Artwork(docs, "demos/" + code + "/demo.svg", title + " · " + usage, "100%");
+                string description = string.IsNullOrWhiteSpace(o.description) ? "" :
+                    Center(System.Net.WebUtility.HtmlEncode(o.description.Trim()));
+                string guidePath = docs + "guide." + code + ".md";
+                plan.Write(readme,
+                    (icon.Length == 0 ? "" : Center($"<a href=\"https://github.com/{o.repository}\">{icon}</a>")) +
+                    Center(links) + "<h1 align=\"center\">" + (banner.Length == 0 ? title : banner) + "</h1>\n\n" +
+                    description + header +
+                    Center(buttons.VersionBadge(o.repository) + gap + "Unity 2022.3+" + gap +
+                        $"<a href=\"{guidePath}#installation\">{install}</a>" + gap +
+                        $"<a href=\"{guidePath}\">{guide}</a>") +
+                    (demo.Length == 0 ? "" : "## " + usage + "\n\n" + Center(demo)) +
                     gitSection + "```text\n" + gitUrl + "\n```\n");
                 plan.Write("docs/guide." + code + ".md", "# " + guide + "\n\n[" + o.title + "](" +
-                    (root ? "../README.md" : "README." + code + ".md") + ")\n\n## " + install +
+                    (root ? "../README.md" : "README." + code + ".md") + ")\n\n" +
+                    (root ? "" : "<a id=\"installation\"></a>\n\n") + "## " + install +
                     "\n\n[" + o.id + "](" + site + ")\n\n## " + usage + "\n");
             }
+        }
+
+        private static string Center(string content) => "<p align=\"center\">\n  " + content + "\n</p>\n\n";
+
+        private static string Artwork(string prefix, string file, string alt, string width)
+        {
+            string path = "assets/" + file;
+            CheckPath("docs/" + path);
+            return File.Exists("docs/" + path) ? $"<img src=\"{prefix}{path}\" width=\"{width}\" alt=\"{alt}\">" : "";
         }
     }
 }

@@ -27,12 +27,16 @@ namespace VRCLearn.PackageMaker
             }
             gitSection = (code == "en-US" ? "" : "<a id=\"install-via-git\"></a>\n\n") + "## " + git + "\n\n" + instructions + "\n\n";
             return "<p align=\"center\">\n" +
-                $"  <a href=\"{releases}\"><img src=\"https://img.shields.io/github/v/release/{repository}?label=version&amp;color={light.Primary.Substring(1)}\" alt=\"Version\"></a>\n" +
-                "</p>\n\n<p align=\"center\">\n" +
                 Button("vpm", vpm, vpmWidth, site, "M5 12h14M12 5v14") +
                 Button("download", download, downloadWidth, releases, "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4") +
                 Button("upm", git, gitWidth, "#install-via-git", "M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18") +
                 "</p>\n\n";
+        }
+
+        internal string VersionBadge(string repository)
+        {
+            string releases = "https://github.com/" + repository + "/releases/latest";
+            return $"<a href=\"{releases}\"><img src=\"https://img.shields.io/github/v/release/{repository}?label=version&amp;color={light.Primary.Substring(1)}\" alt=\"Version\"></a>";
         }
 
         private static (string, string, string, int, int, int, string) Labels(string code)

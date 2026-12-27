@@ -126,6 +126,14 @@ namespace VRCLearn.PackageMaker
                     text.Contains("img.shields.io/github/v/release/Studio/Fixture") &&
                     text.Contains("https://github.com/Studio/Fixture/releases/latest") &&
                     !text.Contains(Maker), "Wrong links in " + locale);
+                string guide = (root ? "docs/" : "") + "guide." + locale + ".md";
+                Require(text.StartsWith("<p align=\"center\">\n  ", StringComparison.Ordinal) &&
+                    text.Contains("<strong>") && text.Contains("&nbsp; · &nbsp;") &&
+                    text.Contains("<h1 align=\"center\">Fixture</h1>") &&
+                    text.Contains("href=\"" + guide + "#installation\"") &&
+                    text.Contains("href=\"" + guide + "\"") &&
+                    !text.Contains("assets/icon.png") && !text.Contains("assets/demos/"),
+                    "Unexpected text-only layout in " + locale);
                 int previous = -1;
                 foreach (string button in new[] { "vpm", "download", "upm" })
                 {
@@ -134,6 +142,8 @@ namespace VRCLearn.PackageMaker
                     Require(index > previous && File.Exists("docs/" + path), "Missing or misplaced " + path);
                     previous = index;
                 }
+                Require(text.IndexOf("img.shields.io", StringComparison.Ordinal) > previous,
+                    "Expected version below installation buttons in " + locale);
             }
             Debug.Log("QA conversion passed");
             Require(PlayerSettings.companyName == "Existing Studio" && PlayerSettings.productName == "Fixture" &&
