@@ -125,6 +125,8 @@ namespace VRCLearn.PackageMaker
                 data.repository = EditorGUILayout.TextField(MakerText.Repository, data.repository).Trim();
                 data.scheme = (ButtonScheme)EditorGUILayout.EnumPopup(MakerText.Scheme, data.scheme);
                 data.color = EditorGUILayout.TextField(MakerText.Color, data.color).Trim();
+                data.readmeLayout = (ReadmeLayout)EditorGUILayout.Popup(MakerText.ReadmeLayoutLabel,
+                    (int)data.readmeLayout, MakerText.ReadmeLayoutNames);
                 data.remove = EditorGUILayout.ToggleLeft(MakerText.Remove, data.remove);
                 EditorGUILayout.HelpBox(MakerText.Overwrite, MessageType.Warning);
             }

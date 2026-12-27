@@ -12,11 +12,14 @@ using UnityEngine;
 
 namespace VRCLearn.PackageMaker
 {
+    internal enum ReadmeLayout { TitleAndBanner, TitleOnly, BannerOnly }
+
     [Serializable]
     internal sealed class Options
     {
         public string id = "", title = "", version = "1.0.0", author = "", email = "", description = "";
         public string repository = "", source = "", color = "#6CB6FF";
+        public ReadmeLayout readmeLayout = ReadmeLayout.TitleAndBanner;
         public ButtonScheme scheme = ButtonScheme.TonalSpot;
         public bool editor = true, runtime, assemblies = true, initialize, remove = true;
         public string Target => "Packages/" + id;

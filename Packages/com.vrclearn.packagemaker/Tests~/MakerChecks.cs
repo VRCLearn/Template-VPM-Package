@@ -26,8 +26,40 @@ namespace VRCLearn.PackageMaker
             Require(actual == expected, $"Unexpected colors for {variant}, dark={dark}: {actual}");
         }
 
+        public static void CheckReadmeLayouts()
+        {
+            string stem = "layout-" + Guid.NewGuid().ToString("N");
+            string path = "docs/assets/" + stem;
+            Directory.CreateDirectory("docs/assets");
+            string Image() => RepositorySetup.Artwork("docs/", stem, "Fixture", "84", allowPng: true);
+            try
+            {
+                Require(Image() == "", "Unexpected missing image link.");
+                File.WriteAllText(path + ".png", "");
+                Require(Image().Contains(path + ".png"), "Expected PNG when SVG is absent.");
+                File.WriteAllText(path + ".svg", "");
+                Require(Image().Contains(path + ".svg"), "Expected SVG to take priority.");
+            }
+            finally
+            {
+                File.Delete(path + ".svg");
+                File.Delete(path + ".png");
+            }
+
+            const string title = "<h1 align=\"center\">Fixture</h1>\n\n";
+            const string image = "<img src=\"assets/banners/en-US.svg\" alt=\"Fixture\">";
+            Require(RepositorySetup.Heading(new Options().readmeLayout, "Fixture", image) ==
+                title + "<p align=\"center\">\n  " + image + "\n</p>\n\n", "Expected title above banner by default.");
+            Require(RepositorySetup.Heading(ReadmeLayout.TitleOnly, "Fixture", image) == title, "Unexpected banner.");
+            Require(RepositorySetup.Heading(ReadmeLayout.BannerOnly, "Fixture", image) ==
+                "<h1 align=\"center\">" + image + "</h1>\n\n", "Expected banner as heading.");
+            foreach (ReadmeLayout mode in Enum.GetValues(typeof(ReadmeLayout)))
+                Require(RepositorySetup.Heading(mode, "Fixture", "") == title, "Missing title for " + mode);
+        }
+
         public static void Create()
         {
+            CheckReadmeLayouts();
             var labels = new System.Collections.Generic.HashSet<string>();
             int saved = MakerText.Selected;
             try
@@ -132,7 +164,7 @@ namespace VRCLearn.PackageMaker
                     text.Contains("<h1 align=\"center\">Fixture</h1>") &&
                     text.Contains("href=\"" + guide + "#installation\"") &&
                     text.Contains("href=\"" + guide + "\"") &&
-                    !text.Contains("assets/icon.png") && !text.Contains("assets/demos/"),
+                    !text.Contains("assets/icon.") && !text.Contains("assets/banners/") && !text.Contains("assets/demos/"),
                     "Unexpected text-only layout in " + locale);
                 int previous = -1;
                 foreach (string button in new[] { "vpm", "download", "upm" })

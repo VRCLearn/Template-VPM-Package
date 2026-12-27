@@ -76,15 +76,16 @@ namespace VRCLearn.PackageMaker
                 string header = buttons.Header(plan, code, docs, site, o.repository, out string gitSection);
                 string gitUrl = "https://github.com/" + o.repository + ".git?path=/" + o.Target;
                 string title = System.Net.WebUtility.HtmlEncode(o.title);
-                string icon = Artwork(docs, "icon.png", title, "84");
-                string banner = Artwork(docs, "demos/" + code + "/overview.svg", title, "100%");
-                string demo = Artwork(docs, "demos/" + code + "/demo.svg", title + " · " + usage, "100%");
+                string icon = Artwork(docs, "icon", title, "84", allowPng: true);
+                string banner = o.readmeLayout == ReadmeLayout.TitleOnly ? "" :
+                    Artwork(docs, "banners/" + code, title, "100%", allowPng: true);
+                string demo = Artwork(docs, "demos/" + code + "/demo", title + " · " + usage, "100%");
                 string description = string.IsNullOrWhiteSpace(o.description) ? "" :
                     Center(System.Net.WebUtility.HtmlEncode(o.description.Trim()));
                 string guidePath = docs + "guide." + code + ".md";
                 plan.Write(readme,
                     (icon.Length == 0 ? "" : Center($"<a href=\"https://github.com/{o.repository}\">{icon}</a>")) +
-                    Center(links) + "<h1 align=\"center\">" + (banner.Length == 0 ? title : banner) + "</h1>\n\n" +
+                    Center(links) + Heading(o.readmeLayout, title, banner) +
                     description + header +
                     Center(buttons.VersionBadge(o.repository) + gap + "Unity 2022.3+" + gap +
                         $"<a href=\"{guidePath}#installation\">{install}</a>" + gap +
@@ -98,13 +99,27 @@ namespace VRCLearn.PackageMaker
             }
         }
 
+        internal static string Heading(ReadmeLayout layout, string title, string banner)
+        {
+            bool hasBanner = banner.Length != 0;
+            string heading = layout == ReadmeLayout.BannerOnly && hasBanner ? banner : title;
+            return $"<h1 align=\"center\">{heading}</h1>\n\n" +
+                (layout == ReadmeLayout.TitleAndBanner && hasBanner ? Center(banner) : "");
+        }
+
         private static string Center(string content) => "<p align=\"center\">\n  " + content + "\n</p>\n\n";
 
-        private static string Artwork(string prefix, string file, string alt, string width)
+        internal static string Artwork(string prefix, string stem, string alt, string width, bool allowPng = false)
         {
-            string path = "assets/" + file;
-            CheckPath("docs/" + path);
-            return File.Exists("docs/" + path) ? $"<img src=\"{prefix}{path}\" width=\"{width}\" alt=\"{alt}\">" : "";
+            string Image(string extension)
+            {
+                string path = "assets/" + stem + extension;
+                CheckPath("docs/" + path);
+                return File.Exists("docs/" + path) ? $"<img src=\"{prefix}{path}\" width=\"{width}\" alt=\"{alt}\">" : "";
+            }
+
+            string svg = Image(".svg");
+            return svg.Length == 0 && allowPng ? Image(".png") : svg;
         }
     }
 }

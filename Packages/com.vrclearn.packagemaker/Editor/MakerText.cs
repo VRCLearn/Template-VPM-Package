@@ -145,6 +145,15 @@ namespace VRCLearn.PackageMaker
             "GitHub 所有者/仓库",
             "GitHub 擁有者/儲存庫");
 
+        internal static string ReadmeLayoutLabel => Pick(
+            "README layout", "README レイアウト", "README 레이아웃", "README 布局", "README 版面配置");
+
+        internal static string[] ReadmeLayoutNames => new[] {
+            Pick("Title and banner", "タイトルとバナー", "제목과 배너", "标题＋横幅", "標題＋橫幅"),
+            Pick("Title only", "タイトルのみ", "제목만", "仅标题", "僅標題"),
+            Pick("Banner only", "バナーのみ", "배너만", "仅横幅", "僅橫幅")
+        };
+
         internal static string Scheme => Pick(
             "Theme scheme",
             "配色方式",
