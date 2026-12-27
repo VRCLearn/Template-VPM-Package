@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://github.com/VRCLearn/Template-VPM-Package"><img src="../Packages/com.vrclearn.packagemaker/Documentation~/icon.svg" width="84" alt="VRCLearn"></a>
+</p>
+
+<p align="center">
   <a href="../README.md">English</a>&nbsp;·&nbsp;<a href="README.ja-JP.md">日本語</a>&nbsp;·&nbsp;<a href="README.ko-KR.md">한국어</a>&nbsp;·&nbsp;<a href="README.zh-CN.md">简体中文</a>&nbsp;·&nbsp;<strong>繁體中文</strong>
 </p>
 
