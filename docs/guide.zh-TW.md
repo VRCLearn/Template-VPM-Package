@@ -20,7 +20,9 @@
 
 在 **Theme scheme** 中選擇配色方案，共 9 種，預設使用 **Tonal Spot**（調性點綴）。五種語言的 README 都會包含版本徽章及 VPM、UnityPackage、Git 三個按鈕。按鈕採用與發佈頁相同的配色，SVG 儲存在 `docs/assets/buttons/`，移除工具後仍會保留。發佈首個版本後，徽章和下載連結才會生效。
 
-初始化前可視需要加入圖片。將 84 像素圖示放在 `docs/assets/icon.png`，全寬標題圖放在 `docs/assets/demos/<locale>/overview.svg`，操作示範圖放在 `docs/assets/demos/<locale>/demo.svg`。請將 `<locale>` 換成 `zh-TW` 等語言代碼。沒有標題圖時顯示套件名稱，其他圖片缺少時自動省略。
+初始化儲存庫時，**README 版面配置**預設為**標題＋橫幅**，套件名稱顯示在橫幅上方。選擇**僅標題**可隱藏橫幅。若圖片已包含套件名稱，可選擇**僅橫幅**。
+
+初始化前可視需要加入圖片。共用的 84 像素圖示放在 `docs/assets/icon.svg` 或 `docs/assets/icon.png`，各語言的全寬橫幅放在 `docs/assets/banners/<locale>.svg` 或 `docs/assets/banners/<locale>.png`。兩種格式並存時優先使用 SVG。操作示範圖放在 `docs/assets/demos/<locale>/demo.svg`。請將 `<locale>` 換成 `zh-TW` 等語言代碼。缺少橫幅的語言會顯示套件名稱，缺少圖示或示範圖時則省略該圖片。
 
 套用前請檢查變更。此操作不會備份，也無法復原。編譯成功後，按下移除按鈕會永久刪除整個內嵌工具目錄，包括本機修改。如要保留工具，請取消勾選或關閉視窗。發佈需另行執行。
 
