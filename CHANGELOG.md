@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - 2026-12-21
+## [1.0.0] - 2026-12-27
 
 ### Added
 
@@ -9,6 +9,8 @@
 - Preview repository changes and generate publishing settings and documentation in five languages.
 - Keep the warning about irreversible changes visible above the Apply changes button while scrolling through the preview.
 - Generate localized README files with a version badge, VPM and UnityPackage buttons, and Git installation instructions.
+- Choose a centered README layout with a title, a localized banner, or both. The default shows the title above the banner. Languages without a banner display the package name.
+- Add a shared icon and localized banners in SVG or PNG. Package Maker prefers SVG when both formats exist. Place banners in `docs/assets/banners/` and usage demos in `docs/assets/demos/`.
 - Choose any of the nine VPM color schemes for the website and matching light and dark README buttons. Button assets remain in the project after setup.
 - Optionally remove the embedded tool after the new package compiles.
 
