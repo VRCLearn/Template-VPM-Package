@@ -6,7 +6,9 @@
 
 ## Create package
 
-填写包 ID、显示名称、正式版本号、作者和公开邮箱。选择 Editor、Runtime 或两者，可选生成程序集定义。
+填写包 ID、显示名称、版本号、作者和公开邮箱。选择 Editor、Runtime 或两者，可选生成程序集定义。
+
+`package.json`、更新日志中带日期的版本标题和 Git 标签须使用相同版本号。正式版示例为 `1.0.0`，预发布版示例为 `1.0.0-beta.1`。请省略 `v` 前缀和构建元数据。预发布不会改变 GitHub 的 Latest 标记。若希望 VPM 索引仅收录正式版，在 `source.json` 中设置 `"stableOnly": true`。
 
 ## Convert assets
 

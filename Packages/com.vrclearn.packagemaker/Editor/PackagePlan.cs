@@ -109,6 +109,11 @@ namespace VRCLearn.PackageMaker
                 MakerText.UniqueId);
         }
 
+        private const string Number = @"(?:0|[1-9][0-9]*)";
+        private const string Identifier = @"(?:" + Number + @"|[0-9]*[A-Za-z-][A-Za-z0-9-]*)";
+        private const string VersionPattern = @"\A" + Number + @"(?:\." + Number + @"){2}(?:-" +
+            Identifier + @"(?:\." + Identifier + @")*)?\z";
+
         internal PackagePlan(Options o)
         {
             options = o;
@@ -117,7 +122,7 @@ namespace VRCLearn.PackageMaker
             Require(!Regex.IsMatch(o.id, @"\A(con|prn|aux|nul|com[1-9]|lpt[1-9])\."), MakerText.Portable);
             Require(!Directory.Exists(o.Target) && !File.Exists(o.Target) &&
                 !PackageInfo.GetAllRegisteredPackages().Any(p => p.name == o.id), MakerText.Exists);
-            Require(Regex.IsMatch(o.version, @"\A(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}\z"), MakerText.Stable);
+            Require(Regex.IsMatch(o.version, VersionPattern), MakerText.InvalidVersion);
             Require(!string.IsNullOrWhiteSpace(o.title) && !string.IsNullOrWhiteSpace(o.author) &&
                 Regex.IsMatch(o.email, @"\A[^@\s]+@[^@\s]+\z"), MakerText.Identity);
             var manifest = new Manifest {

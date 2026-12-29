@@ -6,7 +6,9 @@
 
 ## Create package
 
-填寫套件 ID、顯示名稱、正式版本號、作者和公開電子郵件。選擇 Editor、Runtime 或兩者，可選擇產生組件定義。
+填寫套件 ID、顯示名稱、版本號、作者和公開電子郵件。選擇 Editor、Runtime 或兩者，可選擇產生組件定義。
+
+`package.json`、變更記錄中含日期的版本標題和 Git 標籤須使用相同版本號。正式版例如 `1.0.0`，預發行版例如 `1.0.0-beta.1`。請省略 `v` 前綴和建置中繼資料。預發行版不會變更 GitHub 的 Latest 標記。如需讓 VPM 索引僅收錄正式版，請在 `source.json` 設定 `"stableOnly": true`。
 
 ## Convert assets
 

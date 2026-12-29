@@ -57,6 +57,36 @@ namespace VRCLearn.PackageMaker
                 Require(RepositorySetup.Heading(mode, "Fixture", "") == title, "Missing title for " + mode);
         }
 
+        public static void Prerelease()
+        {
+            var o = new Options { title = "Preview", author = "Maker", email = "maker@example.org",
+                id = Id, repository = "Studio/Fixture", remove = false };
+            foreach (string invalid in new[] { "v1.2.3", "01.2.3", "1.2.3-", "1.2.3-rc.01", "1.2.3-rc.",
+                "1.2.3-.beta", "1.2.3-a..b", "1.2.3-β", "1.2.3-rc_1", "1.2.3-beta+build" })
+            {
+                o.version = invalid;
+                try { _ = new PackagePlan(o); }
+                catch (InvalidOperationException error) when (error.Message == MakerText.InvalidVersion) { continue; }
+                throw new Exception("Accepted invalid version " + invalid);
+            }
+            foreach (string version in new[] { "1.2.3", "0.1.0-alpha", "1.2.3-rc.0", "2.0.0-01a.test-build.15" })
+            {
+                o.version = version;
+                _ = new PackagePlan(o);
+            }
+            o.version = "1.2.3-beta.1";
+            o.initialize = true;
+            new PackagePlan(o).Apply();
+            Require(File.ReadAllText(o.Target + "/package.json").Contains(o.version), "Wrong manifest version.");
+            Require(File.ReadAllText("CHANGELOG.md").Contains("[" + o.version + "]"), "Wrong changelog version.");
+            string workflow = File.ReadAllText(".github/workflows/release-package.yml");
+            Require(workflow.Contains(o.Target) && workflow.Contains("[0-9]+.[0-9]+.[0-9]+-*"), "Missing tag filter.");
+            string readme = File.ReadAllText("README.md");
+            Require(readme.Contains("/releases\"") && readme.Contains("include_prereleases") &&
+                !readme.Contains("/releases/latest"), "Missing prerelease links.");
+            Debug.Log("QA prerelease passed");
+        }
+
         public static void Create()
         {
             CheckReadmeLayouts();

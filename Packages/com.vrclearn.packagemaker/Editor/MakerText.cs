@@ -308,12 +308,12 @@ namespace VRCLearn.PackageMaker
             "软件包已存在。",
             "套件已存在。");
 
-        internal static string Stable => Pick(
-            "Use a stable X.Y.Z version.",
-            "X.Y.Z 形式の正式版を指定してください。",
-            "정식 버전을 X.Y.Z 형식으로 입력하세요.",
-            "请使用 X.Y.Z 格式的正式版本号。",
-            "請使用 X.Y.Z 格式的正式版本號。");
+        internal static string InvalidVersion => Pick(
+            "Enter a version such as 1.0.0 or 1.0.0-beta.1.",
+            "1.0.0 または 1.0.0-beta.1 のようなバージョンを指定してください。",
+            "1.0.0 또는 1.0.0-beta.1 형식으로 버전을 입력하세요.",
+            "请输入正式版或预发布版本号，例如 1.0.0 或 1.0.0-beta.1。",
+            "請輸入正式版或預發行版本號，例如 1.0.0 或 1.0.0-beta.1。");
 
         internal static string Identity => Pick(
             "Enter a display name, author and email.",

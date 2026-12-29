@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Package Maker accepts prerelease versions such as `1.1.0-beta.1`. A matching tag publishes a GitHub prerelease and keeps Latest on the stable release.
+- Projects initialized with a prerelease version link to the releases page and include prereleases in the version badge.
+
 ## [1.0.0] - 2026-12-27
 
 ### Added

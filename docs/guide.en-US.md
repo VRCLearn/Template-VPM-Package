@@ -6,7 +6,9 @@ Open the repository root in Unity 2022.3 or later. For use in another project, i
 
 ## Create package
 
-Enter the package ID, display name, stable version, author and public email. Choose Editor, Runtime or both. Assembly definitions are optional.
+Enter the package ID, display name, version, author and public email. Choose Editor, Runtime or both. Assembly definitions are optional.
+
+Use the same version in `package.json`, the dated changelog heading and the Git tag. Use `1.0.0` for a stable release or `1.0.0-beta.1` for a prerelease. Omit the `v` prefix and build metadata. Prereleases leave GitHub Latest unchanged. Set `"stableOnly": true` in `source.json` to exclude prereleases from the VPM index.
 
 ## Convert assets
 
